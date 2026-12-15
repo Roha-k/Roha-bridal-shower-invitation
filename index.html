@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eddf">
+<title>Roha's Bridal Shower</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+:root{--cream:#f5efe3;--paper:#fffaf0;--ink:#303b4a;--muted:#77766e;--gold:#d8bd70;--line:#d9cfbc;--ice:#dceaf1;--iceink:#647f91}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,Arial,sans-serif}
+button{font:inherit}
+.music{position:fixed;z-index:20;right:17px;top:16px;border:1px solid #d8cfbd;background:#fffaf0e8;color:var(--ink);width:43px;height:43px;border-radius:50%;font-size:17px;box-shadow:0 3px 14px #655b451c}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 18px 34px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf3 0,#f5efe3 68%,#eee4d3 100%)}
+.hero:before,.hero:after{content:"";position:absolute;inset:15px;border:1px solid #d9cfbc;pointer-events:none}
+.hero:after{inset:21px;border-color:#e8dfd0}
+.hero-inner{width:min(100%,470px);text-align:center;position:relative;z-index:1}
+.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8b8579;margin-bottom:23px}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(37px,10vw,58px);font-weight:400;color:#354457;line-height:1.05}
+.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(31px,8vw,45px);font-weight:500;line-height:1.1;margin:10px 0 7px}
+.subtitle{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#888174;margin:0 0 35px}
+.envelope-wrap{width:min(82vw,340px);height:226px;margin:0 auto 26px;position:relative;perspective:900px;cursor:pointer;filter:drop-shadow(0 15px 17px #665a4324)}
+.envelope{position:absolute;inset:35px 0 0;background:#e9dfca;border:1px solid #d2c5aa;border-radius:3px;overflow:visible}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f7f0e2,#e8ddc7);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);z-index:4;border-bottom:1px solid #d3c5aa}
+.env-left{position:absolute;inset:0;background:#f1e8d8;clip-path:polygon(0 0,50% 62%,0 100%);z-index:3}
+.env-right{position:absolute;inset:0;background:#e6dac4;clip-path:polygon(100% 0,50% 62%,100% 100%);z-index:3}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:65%;background:linear-gradient(160deg,#fff8e9,#e9dec9);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:6;transition:transform .95s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden;border-top:1px solid #d4c6ab}
+.seal{position:absolute;z-index:8;left:50%;top:47%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b6,#e4c96f 55%,#c5a34e);box-shadow:0 2px 5px #9c804b55,inset 0 0 0 2px #f3dfa0;display:grid;place-items:center;color:#9e803d;font-family:Georgia;font-size:19px;transition:opacity .3s}
+.env-note{position:absolute;z-index:7;left:0;right:0;top:53%;font-family:"Cormorant Garamond",serif;font-size:21px;color:#5c5a52}
+.tap{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#777166}
+.envelope-wrap.open .env-flap{transform:rotateX(180deg);z-index:2}
+.envelope-wrap.open .seal{opacity:0}
+.envelope-wrap.open .env-note{opacity:0}
+.cards{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:78%;height:180px;z-index:5;pointer-events:none}
+.mini-card{position:absolute;left:50%;bottom:0;width:100%;height:148px;transform:translate(-50%,40px) scale(.85);opacity:0;background:#fffaf0;border:1px solid #d8cdb9;box-shadow:0 5px 14px #766b551f;padding:16px 10px;text-align:center;transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .6s}
+.mini-card:nth-child(2){background:#fbf5e8}
+.mini-card:nth-child(3){background:#f9f7ef}
+.mini-card strong{font:500 22px "Cormorant Garamond",serif;display:block;margin:8px 0 4px}
+.mini-card small{font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.envelope-wrap.open .mini-card{opacity:1}
+.envelope-wrap.open .mini-card:nth-child(1){transform:translate(-50%,-20px) rotate(-5deg);transition-delay:.35s}
+.envelope-wrap.open .mini-card:nth-child(2){transform:translate(-50%,-42px) rotate(3deg);transition-delay:.65s}
+.envelope-wrap.open .mini-card:nth-child(3){transform:translate(-50%,-64px) rotate(-1deg);transition-delay:.95s}
+.open-btn{border:1px solid #c9bda7;background:#fffaf0;color:#485363;padding:13px 25px;border-radius:2px;letter-spacing:.17em;text-transform:uppercase;font-size:10px;margin-top:3px;box-shadow:0 4px 12px #665a4310}
+.open-btn:active{transform:translateY(1px)}
+.hint{font-size:10px;color:#8b8579;margin-top:12px;letter-spacing:.08em}
+.invitation{display:none}
+.invitation.show{display:block;animation:fadein .9s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.section{min-height:80svh;padding:78px 22px;display:flex;align-items:center;justify-content:center;position:relative}
+.section:nth-child(even){background:#faf6ed}
+.paper{width:min(100%,520px);padding:46px 25px;border:1px solid var(--line);outline:1px solid #e6ddce;outline-offset:6px;text-align:center;background:#fffaf0;position:relative}
+.paper:before,.paper:after{content:"✦";position:absolute;color:#d7c79e;font-size:15px;top:16px}
+.paper:before{left:17px}.paper:after{right:17px}
+.section-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#999080;margin-bottom:18px}
+.paper h2{font:500 clamp(35px,9vw,48px) "Cormorant Garamond",serif;line-height:1.03;margin:10px 0 18px}
+.paper p{font:400 17px/1.65 "Cormorant Garamond",serif;color:#67645c;margin:8px 0}
+.name{font:400 44px "Great Vibes",cursive;color:#3c4c60;margin:13px 0}
+.flower{font-size:25px;letter-spacing:8px;margin:16px 0;color:#a9a08b}
+.details{font:500 18px "Cormorant Garamond",serif;line-height:1.7}
+.fun{font:500 clamp(39px,10vw,56px) "Cormorant Garamond",serif;line-height:1.02}
+.ice-swatch{width:62px;height:62px;border-radius:50%;background:var(--ice);border:1px solid #c8d8e1;margin:20px auto 12px;box-shadow:0 0 0 7px #dceaf155}
+.footer{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#999080;margin-top:30px}
+.backtop{display:block;margin:26px auto 0;background:none;border:0;color:#7e796e;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+@media(min-width:700px){.section{padding:95px 28px}.paper{padding:60px 50px}.hero{min-height:100vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="Toggle music" title="Music">♫</button>
+<header class="hero" id="top">
+ <div class="hero-inner">
+  <div class="kicker">A little gathering for someone special</div>
+  <div class="script">You are invited</div>
+  <h1>Roha's Bridal Shower</h1>
+  <p class="subtitle">A day of love, laughter & little games</p>
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open invitation envelope">
+   <div class="cards">
+    <div class="mini-card"><small>With love</small><strong>Roha's Bridal Shower</strong><small>You are invited</small></div>
+    <div class="mini-card"><small>Save the date</small><strong>19 December</strong><small>At 2:00 PM · At home</small></div>
+    <div class="mini-card"><small>A little reminder</small><strong>Fun has no age limit</strong><small>Come ready to play</small></div>
+   </div>
+   <div class="envelope">
+    <div class="env-left"></div><div class="env-right"></div><div class="env-front"></div>
+    <div class="env-flap"></div><div class="env-note">A special invitation</div><div class="seal">R</div>
+   </div>
+  </div>
+  <button class="open-btn" id="openBtn">Tap to open</button>
+  <div class="hint">A little surprise awaits inside</div>
+ </div>
+</header>
+<main class="invitation" id="invitation">
+ <section class="section">
+  <div class="paper">
+   <div class="section-label">Please join us to celebrate</div>
+   <div class="script">With joy & love</div>
+   <h2>You're invited to<br>Roha's Bridal Shower</h2>
+   <div class="flower">✿　❀　✿</div>
+   <p>A sweet afternoon filled with happy moments, laughter and memories.</p>
+   <div class="name">Roha Khalid</div>
+  </div>
+ </section>
+ <section class="section">
+  <div class="paper">
+   <div class="section-label">Save the date</div>
+   <div class="flower">❀</div>
+   <h2>Let's celebrate</h2>
+   <div class="details">Saturday, 19 December<br>At 2:00 PM<br>At home</div>
+   <div class="flower">✿　❀　✿</div>
+   <p>We can't wait to celebrate together.</p>
+  </div>
+ </section>
+ <section class="section">
+  <div class="paper">
+   <div class="section-label">A little note for our lovely guests</div>
+   <h2 class="fun">Fun has<br>no age limit!</h2>
+   <div class="flower">✦　♡　✦</div>
+   <p>We've planned a few games, a little friendly competition and lots of laughter.</p>
+   <p>Come with your playful side — no one is too grown-up to have fun!</p>
+  </div>
+ </section>
+ <section class="section">
+  <div class="paper">
+   <div class="section-label">The dress code</div>
+   <h2>Pretty in<br>ice blue</h2>
+   <div class="ice-swatch"></div>
+   <p>Bridesmaids will be wearing <strong>ice blue</strong>.</p>
+   <p>Feel free to dress comfortably and celebrate in your own style.</p>
+  </div>
+ </section>
+ <section class="section">
+  <div class="paper">
+   <div class="section-label">With love</div>
+   <div class="flower">✿</div>
+   <div class="script">Can't wait to see you</div>
+   <div class="name">Roha Khalid</div>
+   <p>Thank you for being part of my special day.</p>
+   <div class="footer">A day to remember · A memory to keep</div>
+   <button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↟ Back to the envelope</button>
+  </div>
+ </section>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const openBtn=document.getElementById('openBtn');
+const invitation=document.getElementById('invitation');
+const musicBtn=document.getElementById('musicBtn');
+let opened=false, audioCtx=null, master=null, musicOn=false, melodyTimer=null;
+function startMusic(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);}
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  musicOn=true;musicBtn.textContent='♫';
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,659.25,880,783.99];
+  let i=0;
+  function play(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),g=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i%notes.length];g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.45,now+.08);g.gain.exponentialRampToValueAtTime(.0001,now+.85);osc.connect(g);g.connect(master);osc.start(now);osc.stop(now+.9);i++;}
+  if(melodyTimer)clearInterval(melodyTimer);play();melodyTimer=setInterval(play,950);
+ }catch(e){musicBtn.textContent='♪';}
+}
+function stopMusic(){musicOn=false;if(melodyTimer)clearInterval(melodyTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15);musicBtn.textContent='♪';}
+function openInvite(){
+ if(opened)return;opened=true;startMusic();envelope.classList.add('open');openBtn.textContent='Opening your invitation…';
+ setTimeout(()=>{invitation.classList.add('show');openBtn.textContent='Invitation opened';document.getElementById('invitation').scrollIntoView({behavior:'smooth',block:'start'});},2100);
+}
+openBtn.addEventListener('click',openInvite);envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+musicBtn.addEventListener('click',()=>musicOn?stopMusic():startMusic());
+</script>
+</body>
+</html>
